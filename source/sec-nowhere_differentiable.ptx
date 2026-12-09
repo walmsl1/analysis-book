@@ -4,9 +4,9 @@
 <!-- with the proof that Ross leaves out (Rudin, Principles, Theorem 7.18).   -->
 <!-- The prose is the class handout; the four Parsons problems are the four   -->
 <!-- steps of the proof. One sentence per block.                              -->
-<!-- Matching the printed strips: each block starts with its strip's tag,    -->
-<!-- e.g. "Claim 1 · A". (Runestone floats code to the left of a block, so a  -->
-<!-- tag at the end of a block would land in the middle of its last line.)    -->
+<!-- Matching the printed strips: each block ends with its strip's tag,      -->
+<!-- e.g. "Claim 1 · A". publication/theme-wide.scss floats that tag to the    -->
+<!-- bottom-right corner of the block, in small gray type, like the paper.   -->
 <!-- randomize="no" with @order shows the blocks in the printed (scrambled)   -->
 <!-- order, so the letters run A, B, C, ... down the page.                    -->
 <!-- @name/@depends accept every order that the paper key accepts.            -->
@@ -296,7 +296,7 @@
     <introduction>
       <p>
         Each problem below is one step of the proof.
-        The blocks appear in the same order as the printed strips, and each block starts with its strip's tag, such as <c>Claim 1 · A</c>.
+        The blocks appear in the same order as the printed strips, and each block ends with its strip's tag, such as <c>Claim 1 · A</c>.
       </p>
     </introduction>
 
@@ -308,31 +308,31 @@
       </statement>
       <blocks randomize="no">
         <block name="c1" order="2">
-          <p><c>Claim 1 · B</c> <alert>Claim 1 (Ross Exercise 25.11(b)).</alert> The function <m>f(x)=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n(x)</m> is continuous on <m>\R</m>.</p>
+          <p><alert>Claim 1 (Ross Exercise 25.11(b)).</alert> The function <m>f(x)=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n(x)</m> is continuous on <m>\R</m>. <c>Claim 1 · B</c></p>
         </block>
         <block name="goal1" depends="c1" order="6">
-          <p><c>Claim 1 · F</c> <em>Proof.</em> We must prove that <m>f</m> is continuous on <m>\R</m>.</p>
+          <p><em>Proof.</em> We must prove that <m>f</m> is continuous on <m>\R</m>. <c>Claim 1 · F</c></p>
         </block>
         <block name="cont1" depends="goal1" order="9">
-          <p><c>Claim 1 · I</c> For each <m>n\ge 0</m>, the function <m>\left(\tfrac{3}{4}\right)^n g_n(x)=\left(\tfrac{3}{4}\right)^n g(4^nx)</m> is continuous on <m>\R</m>, because <m>g</m> and <m>4^nx</m> are continuous.</p>
+          <p>For each <m>n\ge 0</m>, the function <m>\left(\tfrac{3}{4}\right)^n g_n(x)=\left(\tfrac{3}{4}\right)^n g(4^nx)</m> is continuous on <m>\R</m>, because <m>g</m> and <m>4^nx</m> are continuous. <c>Claim 1 · I</c></p>
         </block>
         <block name="bnd1" depends="goal1" order="3">
-          <p><c>Claim 1 · C</c> Since <m>g</m> takes values in <m>[0,1]</m>, for all <m>n\ge 0</m> and all <m>x\in\R</m>, <m>\left|\left(\tfrac{3}{4}\right)^n g_n(x)\right|\le\left(\tfrac{3}{4}\right)^n</m>.</p>
+          <p>Since <m>g</m> takes values in <m>[0,1]</m>, for all <m>n\ge 0</m> and all <m>x\in\R</m>, <m>\left|\left(\tfrac{3}{4}\right)^n g_n(x)\right|\le\left(\tfrac{3}{4}\right)^n</m>. <c>Claim 1 · C</c></p>
         </block>
         <block name="geo1" depends="goal1" order="8">
-          <p><c>Claim 1 · H</c> The geometric series <m>\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n</m> converges, because <m>0\lt\tfrac{3}{4}\lt 1</m>.</p>
+          <p>The geometric series <m>\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n</m> converges, because <m>0\lt\tfrac{3}{4}\lt 1</m>. <c>Claim 1 · H</c></p>
         </block>
         <block name="mt1" depends="bnd1 geo1" order="1">
-          <p><c>Claim 1 · A</c> By the Weierstrass M-test with <m>M_n=\left(\tfrac{3}{4}\right)^n</m>, the series <m>\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n</m> converges uniformly on <m>\R</m>.</p>
+          <p>By the Weierstrass M-test with <m>M_n=\left(\tfrac{3}{4}\right)^n</m>, the series <m>\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n</m> converges uniformly on <m>\R</m>. <c>Claim 1 · A</c></p>
         </block>
         <block name="ps1" depends="cont1 mt1" order="7">
-          <p><c>Claim 1 · G</c> That is, the partial sums <m>S_N(x)=\sum_{n=0}^{N}\left(\tfrac{3}{4}\right)^n g_n(x)</m> converge uniformly to <m>f</m> on <m>\R</m>, and each <m>S_N</m> is continuous, because it is a finite sum of continuous functions.</p>
+          <p>That is, the partial sums <m>S_N(x)=\sum_{n=0}^{N}\left(\tfrac{3}{4}\right)^n g_n(x)</m> converge uniformly to <m>f</m> on <m>\R</m>, and each <m>S_N</m> is continuous, because it is a finite sum of continuous functions. <c>Claim 1 · G</c></p>
         </block>
         <block name="end1" depends="ps1" order="4">
-          <p><c>Claim 1 · D</c> By Theorem 24.3, <m>f</m> is continuous on <m>\R</m>, as desired. <m>\square</m></p>
+          <p>By Theorem 24.3, <m>f</m> is continuous on <m>\R</m>, as desired. <m>\square</m> <c>Claim 1 · D</c></p>
         </block>
         <block name="bad1" correct="no" order="5">
-          <p><c>Claim 1 · E</c> Since <m>g</m> takes values in <m>[0,1]</m>, the M-test applies with <m>M_n=1</m> for every <m>n</m>.</p>
+          <p>Since <m>g</m> takes values in <m>[0,1]</m>, the M-test applies with <m>M_n=1</m> for every <m>n</m>. <c>Claim 1 · E</c></p>
         </block>
       </blocks>
     </exercise>
@@ -345,31 +345,31 @@
       </statement>
       <blocks randomize="no">
         <block name="c2" order="4">
-          <p><c>Claim 2 · D</c> <alert>Claim 2.</alert> Let <m>x\in\R</m> and <m>m\in\N</m>. Let <m>\delta_m=\pm\frac{1}{2}\cdot 4^{-m}</m>, with the sign chosen so that no integer lies strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>. For <m>n\ge 0</m>, let <m>\gamma_n=\dfrac{g_n(x+\delta_m)-g_n(x)}{\delta_m}</m>. Then <alert>(a)</alert> for every <m>n\gt m</m>, <m>\gamma_n=0</m>; <alert>(b)</alert> for every <m>n</m> with <m>0\le n\lt m</m>, <m>|\gamma_n|\le 4^n</m>; <alert>(c)</alert> <m>|\gamma_m|=4^m</m>.</p>
+          <p><alert>Claim 2.</alert> Let <m>x\in\R</m> and <m>m\in\N</m>. Let <m>\delta_m=\pm\frac{1}{2}\cdot 4^{-m}</m>, with the sign chosen so that no integer lies strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>. For <m>n\ge 0</m>, let <m>\gamma_n=\dfrac{g_n(x+\delta_m)-g_n(x)}{\delta_m}</m>. Then <alert>(a)</alert> for every <m>n\gt m</m>, <m>\gamma_n=0</m>; <alert>(b)</alert> for every <m>n</m> with <m>0\le n\lt m</m>, <m>|\gamma_n|\le 4^n</m>; <alert>(c)</alert> <m>|\gamma_m|=4^m</m>. <c>Claim 2 · D</c></p>
         </block>
         <block name="a1" depends="c2" order="3">
-          <p><c>Claim 2 · C</c> <em>Proof of (a).</em> Let <m>n\gt m</m>. Then <m>4^n\delta_m=\pm\frac{1}{2}\cdot 4^{n-m}=\pm 2\cdot 4^{n-m-1}</m>, which is an even integer, because <m>n-m-1\ge 0</m>.</p>
+          <p><em>Proof of (a).</em> Let <m>n\gt m</m>. Then <m>4^n\delta_m=\pm\frac{1}{2}\cdot 4^{n-m}=\pm 2\cdot 4^{n-m-1}</m>, which is an even integer, because <m>n-m-1\ge 0</m>. <c>Claim 2 · C</c></p>
         </block>
         <block name="a2" depends="a1" order="9">
-          <p><c>Claim 2 · I</c> Since <m>g</m> repeats every <m>2</m>, <m>g_n(x+\delta_m)=g(4^nx+4^n\delta_m)=g(4^nx)=g_n(x)</m>.</p>
+          <p>Since <m>g</m> repeats every <m>2</m>, <m>g_n(x+\delta_m)=g(4^nx+4^n\delta_m)=g(4^nx)=g_n(x)</m>. <c>Claim 2 · I</c></p>
         </block>
         <block name="a3" depends="a2" order="7">
-          <p><c>Claim 2 · G</c> So <m>\gamma_n=0</m>, which proves (a).</p>
+          <p>So <m>\gamma_n=0</m>, which proves (a). <c>Claim 2 · G</c></p>
         </block>
         <block name="b1" depends="a3" order="6">
-          <p><c>Claim 2 · F</c> <em>Proof of (b).</em> Let <m>0\le n\lt m</m>. Since <m>g_n(x+\delta_m)=g(4^nx+4^n\delta_m)</m> and the slopes of <m>g</m> are never steeper than <m>1</m>, <m>|g_n(x+\delta_m)-g_n(x)|\le|4^n\delta_m|=4^n|\delta_m|</m>.</p>
+          <p><em>Proof of (b).</em> Let <m>0\le n\lt m</m>. Since <m>g_n(x+\delta_m)=g(4^nx+4^n\delta_m)</m> and the slopes of <m>g</m> are never steeper than <m>1</m>, <m>|g_n(x+\delta_m)-g_n(x)|\le|4^n\delta_m|=4^n|\delta_m|</m>. <c>Claim 2 · F</c></p>
         </block>
         <block name="b2" depends="b1" order="1">
-          <p><c>Claim 2 · A</c> Dividing by <m>|\delta_m|</m> gives <m>|\gamma_n|\le 4^n</m>, which proves (b).</p>
+          <p>Dividing by <m>|\delta_m|</m> gives <m>|\gamma_n|\le 4^n</m>, which proves (b). <c>Claim 2 · A</c></p>
         </block>
         <block name="cc1" depends="b2" order="8">
-          <p><c>Claim 2 · H</c> <em>Proof of (c).</em> No integer lies strictly between <m>4^mx</m> and <m>4^mx+4^m\delta_m</m>, so <m>g</m> is one straight piece of slope <m>1</m> or <m>-1</m> from <m>4^mx</m> to <m>4^mx+4^m\delta_m</m>.</p>
+          <p><em>Proof of (c).</em> No integer lies strictly between <m>4^mx</m> and <m>4^mx+4^m\delta_m</m>, so <m>g</m> is one straight piece of slope <m>1</m> or <m>-1</m> from <m>4^mx</m> to <m>4^mx+4^m\delta_m</m>. <c>Claim 2 · H</c></p>
         </block>
         <block name="cc2" depends="cc1" order="2">
-          <p><c>Claim 2 · B</c> So <m>|g_m(x+\delta_m)-g_m(x)|=|g(4^mx+4^m\delta_m)-g(4^mx)|=|4^m\delta_m|=4^m|\delta_m|</m>.</p>
+          <p>So <m>|g_m(x+\delta_m)-g_m(x)|=|g(4^mx+4^m\delta_m)-g(4^mx)|=|4^m\delta_m|=4^m|\delta_m|</m>. <c>Claim 2 · B</c></p>
         </block>
         <block name="cc3" depends="cc2" order="5">
-          <p><c>Claim 2 · E</c> Dividing by <m>|\delta_m|</m> gives <m>|\gamma_m|=4^m</m>, which proves (c). <m>\square</m></p>
+          <p>Dividing by <m>|\delta_m|</m> gives <m>|\gamma_m|=4^m</m>, which proves (c). <m>\square</m> <c>Claim 2 · E</c></p>
         </block>
       </blocks>
     </exercise>
@@ -382,31 +382,31 @@
       </statement>
       <blocks randomize="no">
         <block name="c3" order="3">
-          <p><c>Claim 3 · C</c> <alert>Claim 3.</alert> Let <m>x</m>, <m>m</m>, <m>\delta_m</m> and <m>\gamma_n</m> be as in Claim 2. Then <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\dfrac{3^m+1}{2}</m>.</p>
+          <p><alert>Claim 3.</alert> Let <m>x</m>, <m>m</m>, <m>\delta_m</m> and <m>\gamma_n</m> be as in Claim 2. Then <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\dfrac{3^m+1}{2}</m>. <c>Claim 3 · C</c></p>
         </block>
         <block name="sub3" depends="c3" order="6">
-          <p><c>Claim 3 · F</c> <em>Proof.</em> Subtracting the series for <m>f(x)</m> from the series for <m>f(x+\delta_m)</m> term by term and dividing by <m>\delta_m</m> gives <m>\dfrac{f(x+\delta_m)-f(x)}{\delta_m}=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n\gamma_n</m>.</p>
+          <p><em>Proof.</em> Subtracting the series for <m>f(x)</m> from the series for <m>f(x+\delta_m)</m> term by term and dividing by <m>\delta_m</m> gives <m>\dfrac{f(x+\delta_m)-f(x)}{\delta_m}=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n\gamma_n</m>. <c>Claim 3 · F</c></p>
         </block>
         <block name="fin3" depends="sub3" order="8">
-          <p><c>Claim 3 · H</c> By Claim 2(a), every term with <m>n\gt m</m> is <m>0</m>, so <m>\dfrac{f(x+\delta_m)-f(x)}{\delta_m}=\left(\tfrac{3}{4}\right)^m\gamma_m+\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n</m>.</p>
+          <p>By Claim 2(a), every term with <m>n\gt m</m> is <m>0</m>, so <m>\dfrac{f(x+\delta_m)-f(x)}{\delta_m}=\left(\tfrac{3}{4}\right)^m\gamma_m+\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n</m>. <c>Claim 3 · H</c></p>
         </block>
         <block name="rev3" depends="fin3" order="2">
-          <p><c>Claim 3 · B</c> By the reverse triangle inequality, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\left(\tfrac{3}{4}\right)^m|\gamma_m|-\left|\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n\right|</m>.</p>
+          <p>By the reverse triangle inequality, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\left(\tfrac{3}{4}\right)^m|\gamma_m|-\left|\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n\right|</m>. <c>Claim 3 · B</c></p>
         </block>
         <block name="lead3" depends="rev3" order="7">
-          <p><c>Claim 3 · G</c> By Claim 2(c), <m>\left(\tfrac{3}{4}\right)^m|\gamma_m|=\left(\tfrac{3}{4}\right)^m 4^m=3^m</m>.</p>
+          <p>By Claim 2(c), <m>\left(\tfrac{3}{4}\right)^m|\gamma_m|=\left(\tfrac{3}{4}\right)^m 4^m=3^m</m>. <c>Claim 3 · G</c></p>
         </block>
         <block name="rest3" depends="rev3" order="9">
-          <p><c>Claim 3 · I</c> By the triangle inequality and Claim 2(b), <m>\left|\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n\right|\le\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n 4^n=\sum_{n=0}^{m-1}3^n</m>.</p>
+          <p>By the triangle inequality and Claim 2(b), <m>\left|\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n\right|\le\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n 4^n=\sum_{n=0}^{m-1}3^n</m>. <c>Claim 3 · I</c></p>
         </block>
         <block name="geo3" depends="rest3" order="1">
-          <p><c>Claim 3 · A</c> By the finite geometric sum formula, <m>\sum_{n=0}^{m-1}3^n=1+3+\cdots+3^{m-1}=\dfrac{3^m-1}{3-1}=\dfrac{3^m-1}{2}</m>.</p>
+          <p>By the finite geometric sum formula, <m>\sum_{n=0}^{m-1}3^n=1+3+\cdots+3^{m-1}=\dfrac{3^m-1}{3-1}=\dfrac{3^m-1}{2}</m>. <c>Claim 3 · A</c></p>
         </block>
         <block name="end3" depends="lead3 geo3" order="5">
-          <p><c>Claim 3 · E</c> Putting these together, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge 3^m-\dfrac{3^m-1}{2}=\dfrac{3^m+1}{2}</m>, as desired. <m>\square</m></p>
+          <p>Putting these together, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge 3^m-\dfrac{3^m-1}{2}=\dfrac{3^m+1}{2}</m>, as desired. <m>\square</m> <c>Claim 3 · E</c></p>
         </block>
         <block name="bad3" correct="no" order="4">
-          <p><c>Claim 3 · D</c> By the triangle inequality, <m>\left|\sum_{n=0}^{m}\left(\tfrac{3}{4}\right)^n\gamma_n\right|\ge\sum_{n=0}^{m}\left(\tfrac{3}{4}\right)^n|\gamma_n|</m>.</p>
+          <p>By the triangle inequality, <m>\left|\sum_{n=0}^{m}\left(\tfrac{3}{4}\right)^n\gamma_n\right|\ge\sum_{n=0}^{m}\left(\tfrac{3}{4}\right)^n|\gamma_n|</m>. <c>Claim 3 · D</c></p>
         </block>
       </blocks>
     </exercise>
@@ -420,34 +420,34 @@
       </statement>
       <blocks randomize="no">
         <block name="thm4" order="3">
-          <p><c>Theorem · C</c> <alert>Theorem.</alert> The function <m>f</m> is not differentiable at any point of <m>\R</m>.</p>
+          <p><alert>Theorem.</alert> The function <m>f</m> is not differentiable at any point of <m>\R</m>. <c>Theorem · C</c></p>
         </block>
         <block name="let4" depends="thm4" order="8">
-          <p><c>Theorem · H</c> <em>Proof.</em> Let <m>x\in\R</m>. We must prove that <m>f</m> is not differentiable at <m>x</m>.</p>
+          <p><em>Proof.</em> Let <m>x\in\R</m>. We must prove that <m>f</m> is not differentiable at <m>x</m>. <c>Theorem · H</c></p>
         </block>
         <block name="con4" depends="let4" order="5">
-          <p><c>Theorem · E</c> Suppose, for contradiction, that <m>f</m> is differentiable at <m>x</m>, so that <m>\displaystyle\lim_{t\to x}\frac{f(t)-f(x)}{t-x}=L</m> for some <m>L\in\R</m>.</p>
+          <p>Suppose, for contradiction, that <m>f</m> is differentiable at <m>x</m>, so that <m>\displaystyle\lim_{t\to x}\frac{f(t)-f(x)}{t-x}=L</m> for some <m>L\in\R</m>. <c>Theorem · E</c></p>
         </block>
         <block name="side4" depends="let4" order="2">
-          <p><c>Theorem · B</c> For each <m>m\in\N</m>, at most one integer lies strictly between <m>4^mx-\frac{1}{2}</m> and <m>4^mx+\frac{1}{2}</m>, because integers are <m>1</m> apart, so at least one choice of <m>\delta_m=\pm\frac{1}{2}\cdot 4^{-m}</m> has no integer strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>.</p>
+          <p>For each <m>m\in\N</m>, at most one integer lies strictly between <m>4^mx-\frac{1}{2}</m> and <m>4^mx+\frac{1}{2}</m>, because integers are <m>1</m> apart, so at least one choice of <m>\delta_m=\pm\frac{1}{2}\cdot 4^{-m}</m> has no integer strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>. <c>Theorem · B</c></p>
         </block>
         <block name="seq4" depends="side4" order="7">
-          <p><c>Theorem · G</c> For each <m>m\in\N</m>, fix such a <m>\delta_m</m> and let <m>t_m=x+\delta_m</m>; then <m>t_m\ne x</m>, and <m>t_m\to x</m> because <m>|t_m-x|=\dfrac{1}{2\cdot 4^m}\to 0</m>.</p>
+          <p>For each <m>m\in\N</m>, fix such a <m>\delta_m</m> and let <m>t_m=x+\delta_m</m>; then <m>t_m\ne x</m>, and <m>t_m\to x</m> because <m>|t_m-x|=\dfrac{1}{2\cdot 4^m}\to 0</m>. <c>Theorem · G</c></p>
         </block>
         <block name="def4" depends="con4 seq4" order="10">
-          <p><c>Theorem · J</c> By Ross's definition of the limit, applied to the sequence <m>(t_m)</m>, <m>\dfrac{f(t_m)-f(x)}{t_m-x}\to L</m>.</p>
+          <p>By Ross's definition of the limit, applied to the sequence <m>(t_m)</m>, <m>\dfrac{f(t_m)-f(x)}{t_m-x}\to L</m>. <c>Theorem · J</c></p>
         </block>
         <block name="bdd4" depends="def4" order="1">
-          <p><c>Theorem · A</c> Convergent sequences are bounded (Theorem 9.1), so there exists <m>K\gt 0</m> such that for all <m>m\in\N</m>, <m>\left|\dfrac{f(t_m)-f(x)}{t_m-x}\right|\le K</m>.</p>
+          <p>Convergent sequences are bounded (Theorem 9.1), so there exists <m>K\gt 0</m> such that for all <m>m\in\N</m>, <m>\left|\dfrac{f(t_m)-f(x)}{t_m-x}\right|\le K</m>. <c>Theorem · A</c></p>
         </block>
         <block name="arch4" depends="bdd4" order="9">
-          <p><c>Theorem · I</c> By the Archimedean property, choose <m>m\in\N</m> with <m>m\gt K</m>.</p>
+          <p>By the Archimedean property, choose <m>m\in\N</m> with <m>m\gt K</m>. <c>Theorem · I</c></p>
         </block>
         <block name="end4" depends="arch4" order="4">
-          <p><c>Theorem · D</c> Since <m>t_m-x=\delta_m</m>, Claim 3 gives <m>\left|\dfrac{f(t_m)-f(x)}{t_m-x}\right|\ge\dfrac{3^m+1}{2}\ge m+1\gt K</m>, which contradicts the bound <m>K</m>; so <m>f</m> is not differentiable at <m>x</m>, as desired. <m>\square</m></p>
+          <p>Since <m>t_m-x=\delta_m</m>, Claim 3 gives <m>\left|\dfrac{f(t_m)-f(x)}{t_m-x}\right|\ge\dfrac{3^m+1}{2}\ge m+1\gt K</m>, which contradicts the bound <m>K</m>; so <m>f</m> is not differentiable at <m>x</m>, as desired. <m>\square</m> <c>Theorem · D</c></p>
         </block>
         <block name="purple" correct="no" order="6">
-          <p><c>Theorem · F</c> Purple monkey dishwasher. <m>\square</m></p>
+          <p>Purple monkey dishwasher. <m>\square</m> <c>Theorem · F</c></p>
         </block>
       </blocks>
     </exercise>

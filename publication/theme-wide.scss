@@ -118,3 +118,24 @@ body.pretext {
     font-size: 1rem;
   }
 }
+
+// Strip tags in Parsons problems (e.g. "Claim 1 · A", written <c>Claim 1 · A</c>
+// at the end of a block): small gray type in the block's bottom-right corner,
+// like the printed strips. Runestone's own rule (.ptx-runestone-container .parsons
+// .sortable-code code) floats code left on a new line, so this one is more specific.
+.ptx-runestone-container .parsons .sortable-code .block code {
+  float: right;
+  clear: none;
+  white-space: nowrap;
+  margin: 0.35em 0 0 0.75em;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 0.7em;
+  color: #6b6b6b;
+}
+.ptx-runestone-container .parsons .sortable-code .block .para::after {
+  content: "";
+  display: block;
+  clear: both;
+}
