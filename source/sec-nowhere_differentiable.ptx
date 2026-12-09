@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Continuous nowhere differentiable functions: Ross Section 25, Example 3, -->
+<!-- with the proof that Ross leaves out (Rudin, Principles, Theorem 7.18).   -->
+<!-- The prose is the class handout; the four Parsons problems are the four   -->
+<!-- steps of the proof. One sentence per block.                              -->
+<!-- Matching the printed strips: each block starts with its strip's tag,    -->
+<!-- e.g. "Claim 1 · A". (Runestone floats code to the left of a block, so a  -->
+<!-- tag at the end of a block would land in the middle of its last line.)    -->
+<!-- randomize="no" with @order shows the blocks in the printed (scrambled)   -->
+<!-- order, so the letters run A, B, C, ... down the page.                    -->
+<!-- @name/@depends accept every order that the paper key accepts.            -->
+<section xml:id="sec-nowhere_differentiable" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <title>Continuous Nowhere Differentiable Functions</title>
+
+  <introduction>
+    <p>
+      A differentiable function is continuous, but a continuous function need not be differentiable: <m>|x|</m> is continuous at <m>0</m> but has a corner there.
+      How many corners can a continuous function have?
+      In 1872 Weierstrass presented a continuous function that is not differentiable at <em>any</em> point.
+      This section builds such a function, the one in Example 3 of Section 25 of Ross.
+      Ross leaves out the proof that it is differentiable nowhere; the problems at the end of this section walk through that proof in four steps.
+      (The proof is Theorem 7.18 in Rudin's <pubtitle>Principles of Mathematical Analysis</pubtitle>.)
+    </p>
+  </introduction>
+
+  <subsection xml:id="subsec-ndf-mtest">
+    <title>Series of functions and the M-test</title>
+
+    <definition xml:id="def-series-uniform">
+      <statement>
+        <p>
+          A series of functions <m>\sum_{n=0}^{\infty}h_n</m> <term>converges uniformly</term> on a set <m>A</m> if its partial sums <m>S_N=h_0+h_1+\cdots+h_N</m> converge uniformly on <m>A</m>.
+        </p>
+      </statement>
+    </definition>
+
+    <theorem xml:id="thm-m-test">
+      <title>Weierstrass M-test</title>
+      <statement>
+        <p>
+          Let <m>h_0,h_1,h_2,\dots</m> be functions on a set <m>A</m>.
+          Suppose there are numbers <m>M_n\ge 0</m> such that <m>\sum_{n=0}^{\infty}M_n</m> converges and for all <m>n</m> and all <m>x\in A</m>, <m>|h_n(x)|\le M_n</m>.
+          Then <m>\sum_{n=0}^{\infty}h_n</m> converges uniformly on <m>A</m>.
+        </p>
+      </statement>
+    </theorem>
+
+    <p>
+      In Ross this is Theorem 25.7.
+      We will also use Ross's Theorem 24.3: if continuous functions converge uniformly on <m>A</m>, then their limit is continuous on <m>A</m>.
+    </p>
+  </subsection>
+
+  <subsection xml:id="subsec-ndf-sawtooth">
+    <title>The sawtooth</title>
+
+    <p>
+      Let <m>g</m> be the sawtooth function drawn in Figure 25.1 of Ross: <m>g(y)=|y|</m> for <m>-1\le y\le 1</m>, and <m>g</m> repeats every <m>2</m>.
+    </p>
+
+    <figure xml:id="fig-ndf-sawtooth">
+      <caption>The sawtooth <m>g</m>. Its corners are at the integers.</caption>
+      <image width="80%">
+        <latex-image>
+\pgfmathdeclarefunction{saw}{1}{\pgfmathparse{abs(#1-2*round(#1/2))}}
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=3.4cm, axis lines=middle, xmin=-4.5, xmax=4.5, ymin=0, ymax=1.4,
+  xtick={-4,...,4}, ytick={1}, xlabel={$y$}, xlabel style={anchor=west}]
+  \addplot[black, line width=1pt, samples at={-4,-3,...,4}] {saw(x)};
+\end{axis}
+\end{tikzpicture}
+        </latex-image>
+      </image>
+    </figure>
+
+    <p>
+      The proof uses four facts about <m>g</m>, all visible in the picture.
+    </p>
+    <ul>
+      <li>
+        <p>
+          It is continuous, and it takes values in <m>[0,1]</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          <em>It repeats every two units:</em> for every <m>y\in\R</m> and every integer <m>k</m>, <m>g(y+2k)=g(y)</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          <em>Its slopes are never steeper than one:</em> for all <m>s,t\in\R</m>, <m>|g(s)-g(t)|\le|s-t|</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          <em>It is straight between its corners,</em> and its corners are the integers.
+          So if no integer lies strictly between <m>s</m> and <m>t</m>, then <m>g</m> is one straight piece of slope <m>1</m> or <m>-1</m> from <m>s</m> to <m>t</m>, and <m>|g(s)-g(t)|=|s-t|</m>.
+        </p>
+      </li>
+    </ul>
+  </subsection>
+
+  <subsection xml:id="subsec-ndf-function">
+    <title>The function</title>
+
+    <p>
+      For <m>n\ge 0</m> let <m>g_n(x)=g(4^nx)</m>, and let
+      <md>
+        f(x)=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n(x)=g(x)+\tfrac{3}{4}\,g(4x)+\tfrac{9}{16}\,g(16x)+\cdots.
+      </md>
+      The <m>n</m>th term <m>\left(\frac{3}{4}\right)^n g_n</m> is a zigzag of height <m>\left(\frac{3}{4}\right)^n</m>, with corners at the multiples of <m>4^{-n}</m> and slopes <m>\pm\left(\frac{3}{4}\right)^n 4^n=\pm 3^n</m>.
+      <xref ref="fig-ndf-partial-sums"/> shows the partial sums <m>S_N(x)=\sum_{n=0}^{N}\left(\frac{3}{4}\right)^n g_n(x)</m> on <m>[0,2]</m>; every one of them, and <m>f</m>, repeats every <m>2</m>.
+    </p>
+
+    <figure xml:id="fig-ndf-partial-sums">
+      <caption>The partial sums <m>S_0=g</m>, <m>S_1</m>, <m>S_2</m> and <m>S_3</m> on <m>[0,2]</m>.</caption>
+      <sidebyside widths="24% 24% 24% 24%" margins="0%">
+        <image>
+          <latex-image>
+\pgfmathdeclarefunction{saw}{1}{\pgfmathparse{abs(#1-2*round(#1/2))}}
+\begin{tikzpicture}
+\begin{axis}[width=5cm, height=3.6cm, axis lines=left, xmin=0, xmax=2, ymin=0, ymax=2.7,
+  xtick={0,1,2}, ytick={0,1,2}, title={$S_0=g$}]
+  \addplot[black, line width=0.7pt, samples=3, domain=0:2] {saw(x)};
+\end{axis}
+\end{tikzpicture}
+          </latex-image>
+        </image>
+        <image>
+          <latex-image>
+\pgfmathdeclarefunction{saw}{1}{\pgfmathparse{abs(#1-2*round(#1/2))}}
+\begin{tikzpicture}
+\begin{axis}[width=5cm, height=3.6cm, axis lines=left, xmin=0, xmax=2, ymin=0, ymax=2.7,
+  xtick={0,1,2}, ytick={0,1,2}, title={$S_1$}]
+  \addplot[black, line width=0.7pt, samples=9, domain=0:2] {saw(x)+0.75*saw(4*x)};
+\end{axis}
+\end{tikzpicture}
+          </latex-image>
+        </image>
+        <image>
+          <latex-image>
+\pgfmathdeclarefunction{saw}{1}{\pgfmathparse{abs(#1-2*round(#1/2))}}
+\begin{tikzpicture}
+\begin{axis}[width=5cm, height=3.6cm, axis lines=left, xmin=0, xmax=2, ymin=0, ymax=2.7,
+  xtick={0,1,2}, ytick={0,1,2}, title={$S_2$}]
+  \addplot[black, line width=0.7pt, samples=33, domain=0:2] {saw(x)+0.75*saw(4*x)+0.5625*saw(16*x)};
+\end{axis}
+\end{tikzpicture}
+          </latex-image>
+        </image>
+        <image>
+          <latex-image>
+\pgfmathdeclarefunction{saw}{1}{\pgfmathparse{abs(#1-2*round(#1/2))}}
+\begin{tikzpicture}
+\begin{axis}[width=5cm, height=3.6cm, axis lines=left, xmin=0, xmax=2, ymin=0, ymax=2.7,
+  xtick={0,1,2}, ytick={0,1,2}, title={$S_3$}]
+  \addplot[black, line width=0.7pt, samples=129, domain=0:2] {saw(x)+0.75*saw(4*x)+0.5625*saw(16*x)+0.421875*saw(64*x)};
+\end{axis}
+\end{tikzpicture}
+          </latex-image>
+        </image>
+      </sidebyside>
+    </figure>
+
+    <figure xml:id="fig-ndf-s5">
+      <caption>The partial sum <m>S_5</m>, which is within <m>4\left(\frac{3}{4}\right)^6\lt 0.72</m> of <m>f</m> everywhere.</caption>
+      <image width="100%">
+        <latex-image>
+\pgfmathdeclarefunction{saw}{1}{\pgfmathparse{abs(#1-2*round(#1/2))}}
+\begin{tikzpicture}
+\begin{axis}[width=16cm, height=5cm, axis lines=left, xmin=0, xmax=2, ymin=0, ymax=3,
+  xtick={0,0.5,1,1.5,2}, ytick={0,1,2,3}]
+  \addplot[black, line width=0.5pt, samples=2049, domain=0:2]
+    {saw(x)+0.75*saw(4*x)+0.5625*saw(16*x)+0.421875*saw(64*x)+0.31640625*saw(256*x)+0.2373046875*saw(1024*x)};
+\end{axis}
+\end{tikzpicture}
+        </latex-image>
+      </image>
+    </figure>
+  </subsection>
+
+  <subsection xml:id="subsec-ndf-plan">
+    <title>The plan of the proof</title>
+
+    <assemblage xml:id="assemblage-ndf-setup">
+      <title>Setup for Claims 2 and 3</title>
+      <p>
+        Let <m>x\in\R</m> and <m>m\in\N</m>.
+        Let <m>\delta_m=\frac{1}{2}\cdot 4^{-m}</m> or <m>\delta_m=-\frac{1}{2}\cdot 4^{-m}</m>, with the sign chosen so that no integer lies strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>.
+        For <m>n\ge 0</m>, let
+        <md>
+          \gamma_n=\frac{g_n(x+\delta_m)-g_n(x)}{\delta_m},
+        </md>
+        the slope of the secant line of <m>g_n</m> from <m>x</m> to <m>x+\delta_m</m>.
+      </p>
+    </assemblage>
+
+    <p>
+      <xref ref="fig-ndf-choose-sign"/> shows why the sign can always be chosen.
+    </p>
+
+    <figure xml:id="fig-ndf-choose-sign">
+      <caption>Integers are <m>1</m> apart, so at most one integer lies strictly between <m>4^mx-\frac{1}{2}</m> and <m>4^mx+\frac{1}{2}</m>. So at least one side has no corner of <m>g</m> strictly inside it.</caption>
+      <image width="90%">
+        <latex-image>
+\begin{tikzpicture}[x=6.6cm, y=1cm]
+  \draw[->, thick] (-1.2,0) -- (1.3,0);
+  \foreach \k/\lab in {-1/{$k-1$}, 0/{$k$}, 1/{$k+1$}}
+    { \draw[thick] (\k,0.13) -- (\k,-0.13) node[below=1pt] {\lab}; }
+  \fill (0.3,0) circle (2.2pt) node[above=3pt] {$4^mx$};
+  \draw[densely dashed] (-0.2,0.35) -- (-0.2,-0.62);
+  \draw[densely dashed] (0.8,0.35) -- (0.8,-0.62);
+  \node[above, font=\small] at (-0.2,0.35) {$4^mx-\frac12$};
+  \node[above, font=\small] at (0.8,0.35) {$4^mx+\frac12$};
+  \draw[decorate, decoration={brace, mirror, amplitude=6pt}] (-0.2,-0.7) -- (0.3,-0.7)
+    node[midway, below=8pt, font=\small, align=center] {contains the\\ corner $k$};
+  \draw[decorate, decoration={brace, mirror, amplitude=6pt}] (0.3,-0.7) -- (0.8,-0.7)
+    node[midway, below=8pt, font=\small, align=center] {no corner:\\ use the $+$ sign};
+\end{tikzpicture}
+        </latex-image>
+      </image>
+    </figure>
+
+    <p>
+      The proof has four steps.
+    </p>
+    <dl>
+      <li>
+        <title>Claim 1 (Ross Exercise 25.11(b))</title>
+        <p>
+          <m>f</m> is continuous on <m>\R</m>.
+        </p>
+      </li>
+      <li>
+        <title>Claim 2</title>
+        <p>
+          With the setup above: (a) for every <m>n\gt m</m>, <m>\gamma_n=0</m>; (b) for every <m>n</m> with <m>0\le n\lt m</m>, <m>|\gamma_n|\le 4^n</m>; (c) <m>|\gamma_m|=4^m</m>.
+        </p>
+      </li>
+      <li>
+        <title>Claim 3</title>
+        <p>
+          With the setup above, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\dfrac{3^m+1}{2}</m>.
+        </p>
+      </li>
+      <li>
+        <title>Theorem</title>
+        <p>
+          <m>f</m> is not differentiable at any point of <m>\R</m>.
+        </p>
+      </li>
+    </dl>
+
+    <p>
+      The proofs use these tools.
+    </p>
+    <ul>
+      <li>
+        <p>
+          Reverse triangle inequality: for all <m>a,b\in\R</m>, <m>|a+b|\ge|a|-|b|</m> (since <m>|a|=|(a+b)-b|\le|a+b|+|b|</m>).
+        </p>
+      </li>
+      <li>
+        <p>
+          Triangle inequality for finite sums: <m>\left|\sum_{n=0}^{k}a_n\right|\le\sum_{n=0}^{k}|a_n|</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          Finite geometric sum: for <m>r\ne 1</m>, <m>1+r+r^2+\cdots+r^{k-1}=\dfrac{r^k-1}{r-1}</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          Limit laws: two convergent series can be subtracted term by term.
+        </p>
+      </li>
+      <li>
+        <p>
+          Ross's definition of the limit: if <m>\lim_{t\to x}F(t)=L</m>, then for every sequence <m>(t_m)</m> with <m>t_m\ne x</m> and <m>t_m\to x</m>, <m>F(t_m)\to L</m>.
+        </p>
+      </li>
+      <li>
+        <p>
+          Theorem 9.1: every convergent sequence is bounded. The Archimedean property.
+        </p>
+      </li>
+    </ul>
+  </subsection>
+
+  <exercises xml:id="parsons-nowhere-differentiable">
+    <title>Proof practice: the four steps</title>
+
+    <introduction>
+      <p>
+        Each problem below is one step of the proof.
+        The blocks appear in the same order as the printed strips, and each block starts with its strip's tag, such as <c>Claim 1 · A</c>.
+      </p>
+    </introduction>
+
+    <!-- Claim 1 (Ross Exercise 25.11(b)): the M-test with M_n = (3/4)^n, then Theorem 24.3. -->
+    <exercise label="parsons-ndf-claim1" adaptive="yes" indentation="hide">
+      <title>Claim 1: <m>f</m> is continuous</title>
+      <statement>
+        <p>Put the given blocks in a correct order: the block stating Claim 1 goes on top, followed by its proof. One block is not needed.</p>
+      </statement>
+      <blocks randomize="no">
+        <block name="c1" order="2">
+          <p><c>Claim 1 · B</c> <alert>Claim 1 (Ross Exercise 25.11(b)).</alert> The function <m>f(x)=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n(x)</m> is continuous on <m>\R</m>.</p>
+        </block>
+        <block name="goal1" depends="c1" order="6">
+          <p><c>Claim 1 · F</c> <em>Proof.</em> We must prove that <m>f</m> is continuous on <m>\R</m>.</p>
+        </block>
+        <block name="cont1" depends="goal1" order="9">
+          <p><c>Claim 1 · I</c> For each <m>n\ge 0</m>, the function <m>\left(\tfrac{3}{4}\right)^n g_n(x)=\left(\tfrac{3}{4}\right)^n g(4^nx)</m> is continuous on <m>\R</m>, because <m>g</m> and <m>4^nx</m> are continuous.</p>
+        </block>
+        <block name="bnd1" depends="goal1" order="3">
+          <p><c>Claim 1 · C</c> Since <m>g</m> takes values in <m>[0,1]</m>, for all <m>n\ge 0</m> and all <m>x\in\R</m>, <m>\left|\left(\tfrac{3}{4}\right)^n g_n(x)\right|\le\left(\tfrac{3}{4}\right)^n</m>.</p>
+        </block>
+        <block name="geo1" depends="goal1" order="8">
+          <p><c>Claim 1 · H</c> The geometric series <m>\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n</m> converges, because <m>0\lt\tfrac{3}{4}\lt 1</m>.</p>
+        </block>
+        <block name="mt1" depends="bnd1 geo1" order="1">
+          <p><c>Claim 1 · A</c> By the Weierstrass M-test with <m>M_n=\left(\tfrac{3}{4}\right)^n</m>, the series <m>\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n g_n</m> converges uniformly on <m>\R</m>.</p>
+        </block>
+        <block name="ps1" depends="cont1 mt1" order="7">
+          <p><c>Claim 1 · G</c> That is, the partial sums <m>S_N(x)=\sum_{n=0}^{N}\left(\tfrac{3}{4}\right)^n g_n(x)</m> converge uniformly to <m>f</m> on <m>\R</m>, and each <m>S_N</m> is continuous, because it is a finite sum of continuous functions.</p>
+        </block>
+        <block name="end1" depends="ps1" order="4">
+          <p><c>Claim 1 · D</c> By Theorem 24.3, <m>f</m> is continuous on <m>\R</m>, as desired. <m>\square</m></p>
+        </block>
+        <block name="bad1" correct="no" order="5">
+          <p><c>Claim 1 · E</c> Since <m>g</m> takes values in <m>[0,1]</m>, the M-test applies with <m>M_n=1</m> for every <m>n</m>.</p>
+        </block>
+      </blocks>
+    </exercise>
+
+    <!-- Claim 2: (a) far terms vanish (period 2), (b) slopes at most 1, (c) one straight piece. -->
+    <exercise label="parsons-ndf-claim2" adaptive="yes" indentation="hide">
+      <title>Claim 2: the three kinds of terms</title>
+      <statement>
+        <p>Put the given blocks in a correct order: the block stating Claim 2 goes on top, followed by its proof.</p>
+      </statement>
+      <blocks randomize="no">
+        <block name="c2" order="4">
+          <p><c>Claim 2 · D</c> <alert>Claim 2.</alert> Let <m>x\in\R</m> and <m>m\in\N</m>. Let <m>\delta_m=\pm\frac{1}{2}\cdot 4^{-m}</m>, with the sign chosen so that no integer lies strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>. For <m>n\ge 0</m>, let <m>\gamma_n=\dfrac{g_n(x+\delta_m)-g_n(x)}{\delta_m}</m>. Then <alert>(a)</alert> for every <m>n\gt m</m>, <m>\gamma_n=0</m>; <alert>(b)</alert> for every <m>n</m> with <m>0\le n\lt m</m>, <m>|\gamma_n|\le 4^n</m>; <alert>(c)</alert> <m>|\gamma_m|=4^m</m>.</p>
+        </block>
+        <block name="a1" depends="c2" order="3">
+          <p><c>Claim 2 · C</c> <em>Proof of (a).</em> Let <m>n\gt m</m>. Then <m>4^n\delta_m=\pm\frac{1}{2}\cdot 4^{n-m}=\pm 2\cdot 4^{n-m-1}</m>, which is an even integer, because <m>n-m-1\ge 0</m>.</p>
+        </block>
+        <block name="a2" depends="a1" order="9">
+          <p><c>Claim 2 · I</c> Since <m>g</m> repeats every <m>2</m>, <m>g_n(x+\delta_m)=g(4^nx+4^n\delta_m)=g(4^nx)=g_n(x)</m>.</p>
+        </block>
+        <block name="a3" depends="a2" order="7">
+          <p><c>Claim 2 · G</c> So <m>\gamma_n=0</m>, which proves (a).</p>
+        </block>
+        <block name="b1" depends="a3" order="6">
+          <p><c>Claim 2 · F</c> <em>Proof of (b).</em> Let <m>0\le n\lt m</m>. Since <m>g_n(x+\delta_m)=g(4^nx+4^n\delta_m)</m> and the slopes of <m>g</m> are never steeper than <m>1</m>, <m>|g_n(x+\delta_m)-g_n(x)|\le|4^n\delta_m|=4^n|\delta_m|</m>.</p>
+        </block>
+        <block name="b2" depends="b1" order="1">
+          <p><c>Claim 2 · A</c> Dividing by <m>|\delta_m|</m> gives <m>|\gamma_n|\le 4^n</m>, which proves (b).</p>
+        </block>
+        <block name="cc1" depends="b2" order="8">
+          <p><c>Claim 2 · H</c> <em>Proof of (c).</em> No integer lies strictly between <m>4^mx</m> and <m>4^mx+4^m\delta_m</m>, so <m>g</m> is one straight piece of slope <m>1</m> or <m>-1</m> from <m>4^mx</m> to <m>4^mx+4^m\delta_m</m>.</p>
+        </block>
+        <block name="cc2" depends="cc1" order="2">
+          <p><c>Claim 2 · B</c> So <m>|g_m(x+\delta_m)-g_m(x)|=|g(4^mx+4^m\delta_m)-g(4^mx)|=|4^m\delta_m|=4^m|\delta_m|</m>.</p>
+        </block>
+        <block name="cc3" depends="cc2" order="5">
+          <p><c>Claim 2 · E</c> Dividing by <m>|\delta_m|</m> gives <m>|\gamma_m|=4^m</m>, which proves (c). <m>\square</m></p>
+        </block>
+      </blocks>
+    </exercise>
+
+    <!-- Claim 3: split off the m-th term; reverse triangle inequality; 3^m beats 1+3+...+3^(m-1). -->
+    <exercise label="parsons-ndf-claim3" adaptive="yes" indentation="hide">
+      <title>Claim 3: the difference quotients blow up</title>
+      <statement>
+        <p>Put the given blocks in a correct order: the block stating Claim 3 goes on top, followed by its proof. One block is not needed.</p>
+      </statement>
+      <blocks randomize="no">
+        <block name="c3" order="3">
+          <p><c>Claim 3 · C</c> <alert>Claim 3.</alert> Let <m>x</m>, <m>m</m>, <m>\delta_m</m> and <m>\gamma_n</m> be as in Claim 2. Then <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\dfrac{3^m+1}{2}</m>.</p>
+        </block>
+        <block name="sub3" depends="c3" order="6">
+          <p><c>Claim 3 · F</c> <em>Proof.</em> Subtracting the series for <m>f(x)</m> from the series for <m>f(x+\delta_m)</m> term by term and dividing by <m>\delta_m</m> gives <m>\dfrac{f(x+\delta_m)-f(x)}{\delta_m}=\sum_{n=0}^{\infty}\left(\tfrac{3}{4}\right)^n\gamma_n</m>.</p>
+        </block>
+        <block name="fin3" depends="sub3" order="8">
+          <p><c>Claim 3 · H</c> By Claim 2(a), every term with <m>n\gt m</m> is <m>0</m>, so <m>\dfrac{f(x+\delta_m)-f(x)}{\delta_m}=\left(\tfrac{3}{4}\right)^m\gamma_m+\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n</m>.</p>
+        </block>
+        <block name="rev3" depends="fin3" order="2">
+          <p><c>Claim 3 · B</c> By the reverse triangle inequality, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge\left(\tfrac{3}{4}\right)^m|\gamma_m|-\left|\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n\right|</m>.</p>
+        </block>
+        <block name="lead3" depends="rev3" order="7">
+          <p><c>Claim 3 · G</c> By Claim 2(c), <m>\left(\tfrac{3}{4}\right)^m|\gamma_m|=\left(\tfrac{3}{4}\right)^m 4^m=3^m</m>.</p>
+        </block>
+        <block name="rest3" depends="rev3" order="9">
+          <p><c>Claim 3 · I</c> By the triangle inequality and Claim 2(b), <m>\left|\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n\gamma_n\right|\le\sum_{n=0}^{m-1}\left(\tfrac{3}{4}\right)^n 4^n=\sum_{n=0}^{m-1}3^n</m>.</p>
+        </block>
+        <block name="geo3" depends="rest3" order="1">
+          <p><c>Claim 3 · A</c> By the finite geometric sum formula, <m>\sum_{n=0}^{m-1}3^n=1+3+\cdots+3^{m-1}=\dfrac{3^m-1}{3-1}=\dfrac{3^m-1}{2}</m>.</p>
+        </block>
+        <block name="end3" depends="lead3 geo3" order="5">
+          <p><c>Claim 3 · E</c> Putting these together, <m>\left|\dfrac{f(x+\delta_m)-f(x)}{\delta_m}\right|\ge 3^m-\dfrac{3^m-1}{2}=\dfrac{3^m+1}{2}</m>, as desired. <m>\square</m></p>
+        </block>
+        <block name="bad3" correct="no" order="4">
+          <p><c>Claim 3 · D</c> By the triangle inequality, <m>\left|\sum_{n=0}^{m}\left(\tfrac{3}{4}\right)^n\gamma_n\right|\ge\sum_{n=0}^{m}\left(\tfrac{3}{4}\right)^n|\gamma_n|</m>.</p>
+        </block>
+      </blocks>
+    </exercise>
+
+    <!-- The Theorem: one bad sequence t_m = x + delta_m, Theorem 9.1, the Archimedean property. -->
+    <!-- "Purple monkey dishwasher." is the class joke strip; its square is a decoy.              -->
+    <exercise label="parsons-ndf-theorem" adaptive="yes" indentation="hide">
+      <title>The Theorem: <m>f</m> is differentiable nowhere</title>
+      <statement>
+        <p>Put the given blocks in a correct order: the block stating the Theorem goes on top, followed by its proof. One block is not needed.</p>
+      </statement>
+      <blocks randomize="no">
+        <block name="thm4" order="3">
+          <p><c>Theorem · C</c> <alert>Theorem.</alert> The function <m>f</m> is not differentiable at any point of <m>\R</m>.</p>
+        </block>
+        <block name="let4" depends="thm4" order="8">
+          <p><c>Theorem · H</c> <em>Proof.</em> Let <m>x\in\R</m>. We must prove that <m>f</m> is not differentiable at <m>x</m>.</p>
+        </block>
+        <block name="con4" depends="let4" order="5">
+          <p><c>Theorem · E</c> Suppose, for contradiction, that <m>f</m> is differentiable at <m>x</m>, so that <m>\displaystyle\lim_{t\to x}\frac{f(t)-f(x)}{t-x}=L</m> for some <m>L\in\R</m>.</p>
+        </block>
+        <block name="side4" depends="let4" order="2">
+          <p><c>Theorem · B</c> For each <m>m\in\N</m>, at most one integer lies strictly between <m>4^mx-\frac{1}{2}</m> and <m>4^mx+\frac{1}{2}</m>, because integers are <m>1</m> apart, so at least one choice of <m>\delta_m=\pm\frac{1}{2}\cdot 4^{-m}</m> has no integer strictly between <m>4^mx</m> and <m>4^m(x+\delta_m)</m>.</p>
+        </block>
+        <block name="seq4" depends="side4" order="7">
+          <p><c>Theorem · G</c> For each <m>m\in\N</m>, fix such a <m>\delta_m</m> and let <m>t_m=x+\delta_m</m>; then <m>t_m\ne x</m>, and <m>t_m\to x</m> because <m>|t_m-x|=\dfrac{1}{2\cdot 4^m}\to 0</m>.</p>
+        </block>
+        <block name="def4" depends="con4 seq4" order="10">
+          <p><c>Theorem · J</c> By Ross's definition of the limit, applied to the sequence <m>(t_m)</m>, <m>\dfrac{f(t_m)-f(x)}{t_m-x}\to L</m>.</p>
+        </block>
+        <block name="bdd4" depends="def4" order="1">
+          <p><c>Theorem · A</c> Convergent sequences are bounded (Theorem 9.1), so there exists <m>K\gt 0</m> such that for all <m>m\in\N</m>, <m>\left|\dfrac{f(t_m)-f(x)}{t_m-x}\right|\le K</m>.</p>
+        </block>
+        <block name="arch4" depends="bdd4" order="9">
+          <p><c>Theorem · I</c> By the Archimedean property, choose <m>m\in\N</m> with <m>m\gt K</m>.</p>
+        </block>
+        <block name="end4" depends="arch4" order="4">
+          <p><c>Theorem · D</c> Since <m>t_m-x=\delta_m</m>, Claim 3 gives <m>\left|\dfrac{f(t_m)-f(x)}{t_m-x}\right|\ge\dfrac{3^m+1}{2}\ge m+1\gt K</m>, which contradicts the bound <m>K</m>; so <m>f</m> is not differentiable at <m>x</m>, as desired. <m>\square</m></p>
+        </block>
+        <block name="purple" correct="no" order="6">
+          <p><c>Theorem · F</c> Purple monkey dishwasher. <m>\square</m></p>
+        </block>
+      </blocks>
+    </exercise>
+  </exercises>
+</section>
